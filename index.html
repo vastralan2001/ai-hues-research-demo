@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Hues - 你的论文会有什么创新点？</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans SC', 'sans-serif'],
+                    },
+                    colors: {
+                        'novelty-purple': '#8B5CF6',
+                        'gap-blue': '#3B82F6',
+                        'feasibility-green': '#10B981',
+                        'impact-red': '#EF4444',
+                        'timeliness-orange': '#F97316',
+                        'cross-purple': '#A855F7',
+                        'dark-bg': '#0F0F12',
+                        'panel-bg': '#1A1A1F',
+                        'card-bg': '#23232A',
+                        'border-color': '#2C2C35',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0F0F12;
+            color: #F5F5F7;
+            font-family: 'Inter', 'Noto Sans SC', sans-serif;
+        }
+        .glass-panel {
+            background: rgba(26, 26, 31, 0.9);
+            backdrop-filter: blur(16px);
+            border: 1px solid #2C2C35;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #8B5CF6, #3B82F6, #10B981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .innovation-glow {
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.4), 0 0 60px rgba(59, 130, 246, 0.2);
+        }
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(139, 92, 246, 0.15);
+        }
+        .innovation-card {
+            transition: all 0.3s ease;
+            border: 1px solid #2C2C35;
+        }
+        .innovation-card:hover {
+            border-color: rgba(139, 92, 246, 0.5);
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.1);
+        }
+        .score-bar {
+            height: 6px;
+            border-radius: 3px;
+            background: #2C2C35;
+            overflow: hidden;
+        }
+        .score-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .pulse-dot {
+            animation: pulse-dot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+        .scroll-hide::-webkit-scrollbar { display: none; }
+        .scroll-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- 导航 -->
+    <nav class="fixed top-0 w-full z-50 glass-panel border-b border-border-color">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-novelty-purple to-gap-blue flex items-center justify-center">
+                        <i data-lucide="lightbulb" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <span class="text-xl font-bold gradient-text">AI Hues</span>
+                </div>
+                <div class="hidden md:flex items-center gap-6 text-sm text-gray-400">
+                    <a href="#innovation" class="hover:text-white transition">创新扫描</a>
+                    <a href="#community" class="hover:text-white transition">创新广场</a>
+                    <a href="#templates" class="hover:text-white transition">创新配方</a>
+                    <a href="#challenge" class="hover:text-white transition">跨界碰撞</a>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button class="px-4 py-2 text-sm text-gray-300 hover:text-white transition">登录</button>
+                    <button class="px-4 py-2 text-sm bg-novelty-purple hover:bg-purple-600 text-white rounded-lg transition">
+                        扫描创新点
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="pt-32 pb-16 px-4">
+        <div class="max-w-5xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-novelty-purple/10 border border-novelty-purple/30 text-novelty-purple text-sm mb-8">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span>已有 12,847 篇论文通过 AI Hues 找到了创新方向</span>
+            </div>
+
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                你的论文<br>
+                <span class="gradient-text">会有什么创新点？</span>
+            </h1>
+
+            <p class="text-xl text-gray-400 mb-4 max-w-2xl mx-auto">
+                不是帮你写论文，而是帮你看见<br>
+                <span class="text-white font-medium">那个连导师都没说清楚的创新缺口</span>
+            </p>
+
+            <div class="flex items-center justify-center gap-4 text-sm text-gray-500 mb-10">
+                <span class="flex items-center gap-1"><i data-lucide="check-circle" class="w-4 h-4 text-feasibility-green"></i> 不是代写</span>
+                <span class="flex items-center gap-1"><i data-lucide="check-circle" class="w-4 h-4 text-feasibility-green"></i> 不是查重</span>
+                <span class="flex items-center gap-1"><i data-lucide="check-circle" class="w-4 h-4 text-feasibility-green"></i> 是创新可视化</span>
+            </div>
+
+            <!-- 核心输入 -->
+            <div class="max-w-3xl mx-auto">
+                <div class="glass-panel rounded-2xl p-6 text-left innovation-glow">
+                    <div class="flex items-center gap-2 mb-4 text-sm text-gray-500">
+                        <i data-lucide="flask-conical" class="w-4 h-4 text-novelty-purple"></i>
+                        <span>输入你的研究主题 + 已做的工作，AI扫描创新潜力</span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <input 
+                            type="text" 
+                            id="topicInput"
+                            placeholder="研究主题：例如 大语言模型在医疗诊断中的偏见问题"
+                            class="w-full bg-card-bg border border-border-color rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-novelty-purple transition"
+                        >
+                        <textarea 
+                            id="workInput"
+                            rows="3"
+                            placeholder="你已做的工作：例如 已阅读50篇文献，发现现有研究多关注准确性而忽视公平性，计划从..."
+                            class="w-full bg-card-bg border border-border-color rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-novelty-purple transition resize-none"
+                        ></textarea>
+                    </div>
+
+                    <div class="flex items-center justify-between mt-4">
+                        <div class="flex items-center gap-2 text-xs text-gray-500">
+                            <span class="px-2 py-1 rounded bg-card-bg">中文</span>
+                            <span class="px-2 py-1 rounded bg-card-bg">英文</span>
+                            <span class="px-2 py-1 rounded bg-card-bg">日文</span>
+                        </div>
+                        <button 
+                            onclick="analyzeInnovation()"
+                            class="px-8 py-3 bg-novelty-purple hover:bg-purple-600 text-white rounded-xl transition flex items-center gap-2 font-medium"
+                        >
+                            <i data-lucide="scan" class="w-5 h-5"></i>
+                            扫描创新点
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 加载状态 -->
+    <div id="loadingSection" class="hidden pb-20 px-4">
+        <div class="max-w-2xl mx-auto text-center">
+            <div class="relative w-24 h-24 mx-auto mb-6">
+                <div class="absolute inset-0 rounded-full border-2 border-novelty-purple/20"></div>
+                <div class="absolute inset-0 rounded-full border-2 border-transparent border-t-novelty-purple animate-spin"></div>
+                <div class="absolute inset-4 rounded-full bg-gradient-to-br from-novelty-purple/20 to-gap-blue/20 flex items-center justify-center">
+                    <i data-lucide="brain" class="w-8 h-8 text-novelty-purple pulse-dot"></i>
+                </div>
+            </div>
+            <p class="text-lg text-gray-300 mb-2">Kimi 正在扫描全球文献...</p>
+            <p class="text-sm text-gray-500" id="loadingText">分析研究空白度</p>
+        </div>
+    </div>
+
+    <!-- 结果区域 -->
+    <section id="resultSection" class="hidden pb-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <!-- 顶部：创新潜力总评 -->
+            <div class="glass-panel rounded-2xl p-8 mb-8">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold mb-1">创新潜力评估</h2>
+                        <p id="resultTopic" class="text-gray-500"></p>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-4xl font-bold gradient-text" id="totalScore">--</div>
+                        <div class="text-sm text-gray-500">综合创新指数</div>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-x-8 gap-y-4">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="flex items-center gap-2 text-sm">
+                                <span class="w-3 h-3 rounded-full bg-novelty-purple"></span>
+                                理论创新性
+                            </span>
+                            <span id="score-novelty" class="font-mono text-novelty-purple">--</span>
+                        </div>
+                        <div class="score-bar">
+                            <div id="bar-novelty" class="score-fill bg-novelty-purple" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="flex items-center gap-2 text-sm">
+                                <span class="w-3 h-3 rounded-full bg-gap-blue"></span>
+                                研究空白度
+                            </span>
+                            <span id="score-gap" class="font-mono text-gap-blue">--</span>
+                        </div>
+                        <div class="score-bar">
+                            <div id="bar-gap" class="score-fill bg-gap-blue" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="flex items-center gap-2 text-sm">
+                                <span class="w-3 h-3 rounded-full bg-feasibility-green"></span>
+                                方法可行性
+                            </span>
+                            <span id="score-feasibility" class="font-mono text-feasibility-green">--</span>
+                        </div>
+                        <div class="score-bar">
+                            <div id="bar-feasibility" class="score-fill bg-feasibility-green" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="flex items-center gap-2 text-sm">
+                                <span class="w-3 h-3 rounded-full bg-impact-red"></span>
+                                学术影响力
+                            </span>
+                            <span id="score-impact" class="font-mono text-impact-red">--</span>
+                        </div>
+                        <div class="score-bar">
+                            <div id="bar-impact" class="score-fill bg-impact-red" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="flex items-center gap-2 text-sm">
+                                <span class="w-3 h-3 rounded-full bg-timeliness-orange"></span>
+                                时效紧迫度
+                            </span>
+                            <span id="score-timeliness" class="font-mono text-timeliness-orange">--</span>
+                        </div>
+                        <div class="score-bar">
+                            <div id="bar-timeliness" class="score-fill bg-timeliness-orange" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="flex items-center gap-2 text-sm">
+                                <span class="w-3 h-3 rounded-full bg-cross-purple"></span>
+                                交叉创新度
+                            </span>
+                            <span id="score-cross" class="font-mono text-cross-purple">--</span>
+                        </div>
+                        <div class="score-bar">
+                            <div id="bar-cross" class="score-fill bg-cross-purple" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-5 gap-8">
+                <!-- 左侧：雷达图 + 创新缺口 -->
+                <div class="md:col-span-2 space-y-6">
+                    <div class="glass-panel rounded-2xl p-6">
+                        <h3 class="text-lg font-semibold mb-4">创新光谱</h3>
+                        <div class="relative h-72">
+                            <canvas id="radarChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel rounded-2xl p-6">
+                        <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
+                            <i data-lucide="target" class="w-5 h-5 text-impact-red"></i>
+                            创新缺口诊断
+                        </h3>
+                        <div id="gapDiagnosis" class="space-y-3"></div>
+                    </div>
+                </div>
+
+                <!-- 右侧：AI发现 + 社区验证 -->
+                <div class="md:col-span-3 space-y-6">
+                    <div class="glass-panel rounded-2xl p-6">
+                        <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
+                            <i data-lucide="wand-2" class="w-5 h-5 text-novelty-purple"></i>
+                            Kimi 发现的 3 个潜在创新方向
+                        </h3>
+                        <div id="innovationDirections" class="space-y-4"></div>
+                    </div>
+
+                    <div class="glass-panel rounded-2xl p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold flex items-center gap-2">
+                                <i data-lucide="users" class="w-5 h-5 text-feasibility-green"></i>
+                                社区验证
+                            </h3>
+                            <span class="text-xs text-gray-500">同领域研究者的反馈</span>
+                        </div>
+                        <div id="communityValidation" class="space-y-3"></div>
+                    </div>
+
+                    <div class="glass-panel rounded-2xl p-6">
+                        <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
+                            <i data-lucide="globe" class="w-5 h-5 text-gap-blue"></i>
+                            出海创新适配
+                        </h3>
+                        <div id="globalAdaptation" class="space-y-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 创新广场 -->
+    <section id="community" class="py-20 px-4 border-t border-border-color">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex items-center justify-between mb-10">
+                <div>
+                    <h2 class="text-3xl font-bold mb-2">创新广场</h2>
+                    <p class="text-gray-400">看看其他人的论文找到了什么创新点</p>
+                </div>
+                <div class="flex gap-2">
+                    <button class="px-4 py-2 rounded-lg bg-card-bg border border-border-color text-sm hover:border-novelty-purple transition">全部</button>
+                    <button class="px-4 py-2 rounded-lg bg-card-bg border border-border-color text-sm hover:border-novelty-purple transition">高创新</button>
+                    <button class="px-4 py-2 rounded-lg bg-card-bg border border-border-color text-sm hover:border-novelty-purple transition">待验证</button>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="innovation-card glass-panel rounded-2xl p-5 cursor-pointer">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-novelty-purple to-gap-blue"></div>
+                        <div>
+                            <p class="font-medium text-sm">@dr_chen_ml</p>
+                            <p class="text-xs text-gray-500">CS PhD, Stanford</p>
+                        </div>
+                        <span class="ml-auto px-2 py-1 rounded text-xs bg-novelty-purple/20 text-novelty-purple font-medium">创新指数 92</span>
+                    </div>
+                    <h4 class="font-medium mb-2">联邦学习中的"遗忘公平性"</h4>
+                    <p class="text-xs text-gray-500 mb-3">发现现有联邦学习框架在数据删除请求下会产生群体歧视，提出新的公平性度量指标</p>
+                    <div class="flex gap-2 mb-3">
+                        <span class="px-2 py-1 rounded text-xs bg-gap-blue/20 text-gap-blue">理论空白</span>
+                        <span class="px-2 py-1 rounded text-xs bg-cross-purple/20 text-cross-purple">AI+法律</span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs text-gray-500">
+                        <span class="flex items-center gap-1"><i data-lucide="eye" class="w-3 h-3"></i> 1.2k</span>
+                        <span class="flex items-center gap-1"><i data-lucide="git-branch" class="w-3 h-3"></i> 34 延伸</span>
+                        <span class="flex items-center gap-1 text-novelty-purple"><i data-lucide="lightbulb" class="w-3 h-3"></i> 验证中</span>
+                    </div>
+                </div>
+
+                <div class="innovation-card glass-panel rounded-2xl p-5 cursor-pointer">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-feasibility-green to-timeliness-orange"></div>
+                        <div>
+                            <p class="font-medium text-sm">@sarah_bio</p>
+                            <p class="text-xs text-gray-500">Bioengineering, MIT</p>
+                        </div>
+                        <span class="ml-auto px-2 py-1 rounded text-xs bg-feasibility-green/20 text-feasibility-green font-medium">创新指数 85</span>
+                    </div>
+                    <h4 class="font-medium mb-2">CRISPR off-target的"光谱预测模型"</h4>
+                    <p class="text-xs text-gray-500 mb-3">用蛋白质折叠能量景观替代序列匹配，预测脱靶位点的准确率提升40%</p>
+                    <div class="flex gap-2 mb-3">
+                        <span class="px-2 py-1 rounded text-xs bg-feasibility-green/20 text-feasibility-green">方法创新</span>
+                        <span class="px-2 py-1 rounded text-xs bg-timeliness-orange/20 text-timeliness-orange">高时效</span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs text-gray-500">
+                        <span class="flex items-center gap-1"><i data-lucide="eye" class="w-3 h-3"></i> 892</span>
+                        <span class="flex items-center gap-1"><i data-lucide="git-branch" class="w-3 h-3"></i> 18 延伸</span>
+                        <span class="flex items-center gap-1 text-feasibility-green"><i data-lucide="check-circle" class="w-3 h-3"></i> 已验证</span>
+                    </div>
+                </div>
+
+                <div class="innovation-card glass-panel rounded-2xl p-5 cursor-pointer">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-impact-red to-novelty-purple"></div>
+                        <div>
+                            <p class="font-medium text-sm">@liu_sociology</p>
+                            <p class="text-xs text-gray-500">Sociology, 北大</p>
+                        </div>
+                        <span class="ml-auto px-2 py-1 rounded text-xs bg-impact-red/20 text-impact-red font-medium">创新指数 78</span>
+                    </div>
+                    <h4 class="font-medium mb-2">算法推荐系统的"信息茧房量化模型"</h4>
+                    <p class="text-xs text-gray-500 mb-3">跨平台追踪用户认知边界变化，发现短视频平台的茧房形成速度是文字平台的3倍</p>
+                    <div class="flex gap-2 mb-3">
+                        <span class="px-2 py-1 rounded text-xs bg-impact-red/20 text-impact-red">高影响力</span>
+                        <span class="px-2 py-1 rounded text-xs bg-novelty-purple/20 text-novelty-purple">跨学科</span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs text-gray-500">
+                        <span class="flex items-center gap-1"><i data-lucide="eye" class="w-3 h-3"></i> 2.1k</span>
+                        <span class="flex items-center gap-1"><i data-lucide="git-branch" class="w-3 h-3"></i> 56 延伸</span>
+                        <span class="flex items-center gap-1 text-timeliness-orange"><i data-lucide="clock" class="w-3 h-3"></i> 待验证</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 创新配方市场 -->
+    <section id="templates" class="py-20 px-4 border-t border-border-color">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold mb-2">创新配方</h2>
+            <p class="text-gray-400 mb-10">从"找到创新点"到"完成论文"的完整路径</p>
+
+            <div class="grid md:grid-cols-4 gap-6">
+                <div class="glass-panel rounded-2xl p-5 hover-lift cursor-pointer">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-novelty-purple to-gap-blue flex items-center justify-center mb-4">
+                        <i data-lucide="search" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <h4 class="font-medium mb-1">文献缺口扫描法</h4>
+                    <p class="text-xs text-gray-500 mb-3">3步定位研究空白：综述→矛盾→缺口</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-novelty-purple text-sm font-medium">$6.99</span>
+                        <span class="text-xs text-gray-500">3.4k 使用</span>
+                    </div>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-5 hover-lift cursor-pointer">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cross-purple to-novelty-purple flex items-center justify-center mb-4">
+                        <i data-lucide="combine" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <h4 class="font-medium mb-1">跨学科嫁接模板</h4>
+                    <p class="text-xs text-gray-500 mb-3">A领域方法 + B领域问题 = C类创新</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-novelty-purple text-sm font-medium">$9.99</span>
+                        <span class="text-xs text-gray-500">2.1k 使用</span>
+                    </div>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-5 hover-lift cursor-pointer">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-timeliness-orange to-impact-red flex items-center justify-center mb-4">
+                        <i data-lucide="trending-up" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <h4 class="font-medium mb-1">热点追踪与预判</h4>
+                    <p class="text-xs text-gray-500 mb-3">用arXiv/twitter数据预测6个月后的热点</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-novelty-purple text-sm font-medium">$12.99</span>
+                        <span class="text-xs text-gray-500">1.8k 使用</span>
+                    </div>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-5 hover-lift cursor-pointer">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-feasibility-green to-gap-blue flex items-center justify-center mb-4">
+                        <i data-lucide="shield-check" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <h4 class="font-medium mb-1">创新点可行性自检</h4>
+                    <p class="text-xs text-gray-500 mb-3">12个问题验证你的创新是否站得住</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-novelty-purple text-sm font-medium">$4.99</span>
+                        <span class="text-xs text-gray-500">5.2k 使用</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 跨界碰撞 -->
+    <section id="challenge" class="py-20 px-4 border-t border-border-color">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-4">跨界碰撞</h2>
+            <p class="text-gray-400 mb-10">AI匹配光谱互补的研究者，碰撞出意想不到的创新</p>
+
+            <div class="glass-panel rounded-2xl p-8">
+                <div class="grid md:grid-cols-3 gap-6 mb-8 items-center">
+                    <div class="text-center p-4 rounded-xl bg-novelty-purple/10 border border-novelty-purple/30">
+                        <div class="text-3xl mb-2">🧠</div>
+                        <p class="font-medium">认知神经科学</p>
+                        <p class="text-xs text-gray-500 mt-1">光谱偏紫（理论深）</p>
+                        <div class="mt-2 h-1 rounded-full bg-card-bg overflow-hidden">
+                            <div class="h-full bg-novelty-purple" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="text-4xl text-novelty-purple">×</div>
+                    <div class="text-center p-4 rounded-xl bg-timeliness-orange/10 border border-timeliness-orange/30">
+                        <div class="text-3xl mb-2">🎮</div>
+                        <p class="font-medium">游戏设计</p>
+                        <p class="text-xs text-gray-500 mt-1">光谱偏橙（应用强）</p>
+                        <div class="mt-2 h-1 rounded-full bg-card-bg overflow-hidden">
+                            <div class="h-full bg-timeliness-orange" style="width: 78%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-xl bg-gradient-to-r from-novelty-purple/20 via-gap-blue/20 to-timeliness-orange/20 border border-novelty-purple/30 mb-6">
+                    <p class="text-lg font-medium mb-1">= 游戏化认知训练系统</p>
+                    <p class="text-sm text-gray-400">AI预测：这个跨界组合有 <span class="text-novelty-purple font-bold">91%</span> 概率产生高影响力创新</p>
+                    <div class="flex justify-center gap-4 mt-3 text-xs">
+                        <span class="px-2 py-1 rounded bg-novelty-purple/20 text-novelty-purple">理论创新 +15%</span>
+                        <span class="px-2 py-1 rounded bg-impact-red/20 text-impact-red">影响力 +23%</span>
+                        <span class="px-2 py-1 rounded bg-cross-purple/20 text-cross-purple">交叉度 MAX</span>
+                    </div>
+                </div>
+
+                <button class="px-8 py-3 bg-novelty-purple hover:bg-purple-600 text-white rounded-xl transition font-medium">
+                    寻找我的跨界搭档
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 定价 -->
+    <section class="py-20 px-4 border-t border-border-color">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-2">找到你的创新节奏</h2>
+            <p class="text-gray-400 text-center mb-10">从发现创新点到完成论文</p>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="glass-panel rounded-2xl p-6">
+                    <h3 class="text-lg font-medium mb-1">探索者</h3>
+                    <p class="text-3xl font-bold mb-4">$0<span class="text-sm font-normal text-gray-500">/月</span></p>
+                    <ul class="space-y-3 text-sm text-gray-400 mb-6">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-feasibility-green"></i> 每月3次创新扫描</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-feasibility-green"></i> 基础雷达图</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-feasibility-green"></i> 浏览创新广场</li>
+                        <li class="flex items-center gap-2"><i data-lucide="x" class="w-4 h-4 text-gray-600"></i> 社区验证</li>
+                    </ul>
+                    <button class="w-full py-2 border border-border-color rounded-lg hover:border-novelty-purple transition">免费开始</button>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-6 border-2 border-novelty-purple relative">
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-novelty-purple text-white text-xs rounded-full">研究者首选</div>
+                    <h3 class="text-lg font-medium mb-1">创新者</h3>
+                    <p class="text-3xl font-bold mb-4">$12.9<span class="text-sm font-normal text-gray-500">/月</span></p>
+                    <ul class="space-y-3 text-sm text-gray-400 mb-6">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-feasibility-green"></i> 无限创新扫描</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-feasibility-green"></i> Kimi深度分析</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-feasibility-green"></i> 创新缺口诊断</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-feasibility-green"></i> 社区验证互动</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-feasibility-green"></i> 出海适配报告</li>
+                    </ul>
+                    <button class="w-full py-2 bg-novelty-purple hover:bg-purple-600 text-white rounded-lg transition">升级创新者</button>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-6">
+                    <h3 class="text-lg font-medium mb-1">实验室</h3>
+                    <p class="text-3xl font-bold mb-4">$39<span class="text-sm font-normal text-gray-500">/人/月</span></p>
+                    <ul class="space-y-3 text-sm text-gray-400 mb-6">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-feasibility-green"></i> 团队创新看板</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-feasibility-green"></i> 协作碰撞匹配</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-feasibility-green"></i> API接入</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-feasibility-green"></i> 私有化部署</li>
+                    </ul>
+                    <button class="w-full py-2 border border-border-color rounded-lg hover:border-novelty-purple transition">联系销售</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 px-4 border-t border-border-color">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded bg-gradient-to-br from-novelty-purple to-gap-blue"></div>
+                <span class="font-bold gradient-text">AI Hues</span>
+            </div>
+            <p class="text-sm text-gray-500">让每一篇论文都有自己的创新色彩</p>
+            <div class="flex gap-4">
+                <a href="#" class="text-gray-500 hover:text-white transition"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                <a href="#" class="text-gray-500 hover:text-white transition"><i data-lucide="github" class="w-5 h-5"></i></a>
+                <a href="#" class="text-gray-500 hover:text-white transition"><i data-lucide="mail" class="w-5 h-5"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        let radarChart = null;
+        const loadingTexts = [
+            "扫描全球文献数据库...",
+            "分析研究空白度...",
+            "评估方法可行性...",
+            "计算交叉创新潜力...",
+            "生成创新方向建议..."
+        ];
+
+        function analyzeInnovation() {
+            const topic = document.getElementById('topicInput').value.trim();
+            const work = document.getElementById('workInput').value.trim();
+
+            if (!topic) {
+                document.getElementById('topicInput').classList.add('border-impact-red');
+                setTimeout(() => document.getElementById('topicInput').classList.remove('border-impact-red'), 1000);
+                return;
+            }
+
+            document.getElementById('loadingSection').classList.remove('hidden');
+            document.getElementById('resultSection').classList.add('hidden');
+
+            let step = 0;
+            const interval = setInterval(() => {
+                if (step < loadingTexts.length) {
+                    document.getElementById('loadingText').textContent = loadingTexts[step];
+                    step++;
+                }
+            }, 600);
+
+            setTimeout(() => {
+                clearInterval(interval);
+                document.getElementById('loadingSection').classList.add('hidden');
+                showResults(topic, work);
+            }, 3000);
+        }
+
+        function showResults(topic, work) {
+            document.getElementById('resultSection').classList.remove('hidden');
+            document.getElementById('resultTopic').textContent = topic;
+
+            const scores = generateScores(topic, work);
+
+            const total = Math.round((scores.novelty + scores.gap + scores.feasibility + scores.impact + scores.timeliness + scores.cross) / 6);
+            document.getElementById('totalScore').textContent = total;
+
+            const dimensions = ['novelty', 'gap', 'feasibility', 'impact', 'timeliness', 'cross'];
+            dimensions.forEach((dim) => {
+                document.getElementById(`score-${dim}`).textContent = scores[dim];
+                document.getElementById(`bar-${dim}`).style.width = `${scores[dim]}%`;
+            });
+
+            renderRadarChart(scores);
+            generateGapDiagnosis(scores, topic);
+            generateInnovationDirections(topic, scores);
+            generateCommunityValidation(topic, scores);
+            generateGlobalAdaptation(topic, scores);
+
+            document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function generateScores(topic, work) {
+            const hasMethod = /方法|算法|模型|framework|algorithm|model/i.test(topic);
+            const hasTheory = /理论|机制|原理|theory|mechanism/i.test(topic);
+            const hasApp = /应用|系统|平台|application|system|platform/i.test(topic);
+            const hasCross = /交叉|跨|融合|interdisciplinary|cross|hybrid/i.test(topic + work);
+            const workLength = work.length;
+
+            return {
+                novelty: hasTheory ? Math.floor(Math.random() * 15) + 75 : Math.floor(Math.random() * 20) + 60,
+                gap: workLength > 50 ? Math.floor(Math.random() * 15) + 70 : Math.floor(Math.random() * 20) + 55,
+                feasibility: hasMethod ? Math.floor(Math.random() * 15) + 70 : Math.floor(Math.random() * 20) + 60,
+                impact: hasApp ? Math.floor(Math.random() * 15) + 75 : Math.floor(Math.random() * 20) + 55,
+                timeliness: /AI|LLM|大模型|climate|碳|新能源/i.test(topic) ? Math.floor(Math.random() * 10) + 80 : Math.floor(Math.random() * 20) + 60,
+                cross: hasCross ? Math.floor(Math.random() * 10) + 85 : Math.floor(Math.random() * 25) + 50
+            };
+        }
+
+        function renderRadarChart(scores) {
+            const ctx = document.getElementById('radarChart').getContext('2d');
+            if (radarChart) radarChart.destroy();
+
+            radarChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['理论创新性', '研究空白度', '方法可行性', '学术影响力', '时效紧迫度', '交叉创新度'],
+                    datasets: [{
+                        label: '你的论文',
+                        data: [scores.novelty, scores.gap, scores.feasibility, scores.impact, scores.timeliness, scores.cross],
+                        backgroundColor: 'rgba(139, 92, 246, 0.25)',
+                        borderColor: '#8B5CF6',
+                        borderWidth: 2.5,
+                        pointBackgroundColor: ['#8B5CF6', '#3B82F6', '#10B981', '#EF4444', '#F97316', '#A855F7'],
+                        pointBorderColor: '#fff',
+                        pointRadius: 6,
+                        pointHoverRadius: 8
+                    }, {
+                        label: '领域平均',
+                        data: [55, 50, 60, 50, 45, 40],
+                        backgroundColor: 'rgba(255, 255, 255, 0.03)',
+                        borderColor: 'rgba(255, 255, 255, 0.2)',
+                        borderWidth: 1,
+                        borderDash: [5, 5],
+                        pointRadius: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: { stepSize: 20, color: 'rgba(255,255,255,0.3)', font: { size: 10 } },
+                            grid: { color: 'rgba(255,255,255,0.08)' },
+                            angleLines: { color: 'rgba(255,255,255,0.08)' },
+                            pointLabels: { color: 'rgba(255,255,255,0.7)', font: { size: 12, family: 'Inter' } }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { color: 'rgba(255,255,255,0.6)', font: { size: 12 }, padding: 20 }
+                        }
+                    }
+                }
+            });
+        }
+
+        function generateGapDiagnosis(scores, topic) {
+            const gaps = [];
+            if (scores.feasibility < 65) {
+                gaps.push({
+                    color: 'feasibility-green',
+                    title: '方法可行性偏低',
+                    desc: '你的创新方向理论性强，但缺乏可行的验证路径。建议补充预实验或仿真数据。'
+                });
+            }
+            if (scores.gap < 60) {
+                gaps.push({
+                    color: 'gap-blue',
+                    title: '研究空白不够明确',
+                    desc: '现有文献可能已覆盖该方向。建议缩小问题域，或寻找更具体的矛盾点。'
+                });
+            }
+            if (scores.cross < 55) {
+                gaps.push({
+                    color: 'cross-purple',
+                    title: '交叉创新潜力未挖掘',
+                    desc: '该主题在单一领域较成熟，尝试引入相邻领域的方法论可能产生突破。'
+                });
+            }
+            if (gaps.length === 0) {
+                gaps.push({
+                    color: 'novelty-purple',
+                    title: '光谱均衡，创新结构良好',
+                    desc: '六维得分较为均衡，建议聚焦深化理论创新性，争取形成标志性成果。'
+                });
+            }
+
+            document.getElementById('gapDiagnosis').innerHTML = gaps.map(g => `
+                <div class="flex gap-3 p-3 rounded-lg bg-card-bg border border-border-color">
+                    <div class="w-1 rounded-full bg-${g.color} flex-shrink-0"></div>
+                    <div>
+                        <p class="text-sm font-medium text-white mb-1">${g.title}</p>
+                        <p class="text-xs text-gray-400">${g.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function generateInnovationDirections(topic, scores) {
+            const directions = [
+                {
+                    title: `「反直觉」验证路径`,
+                    desc: `现有研究多关注${topic.slice(0, 10)}...的正面效果，但忽视了边界条件。建议从"什么情况下失效"切入，这类"反直觉"发现更容易发表在顶刊。`,
+                    confidence: Math.min(scores.novelty + 10, 95),
+                    type: '理论创新'
+                },
+                {
+                    title: `方法论迁移`,
+                    desc: `将${topic.includes('AI') ? '因果推断' : '深度学习'}领域的${topic.includes('AI') ? 'do-calculus' : '注意力机制'}引入你的问题，可能突破现有性能瓶颈。`,
+                    confidence: Math.min(scores.cross + 15, 90),
+                    type: '方法创新'
+                },
+                {
+                    title: `微观机制拆解`,
+                    desc: `现有研究停留在宏观效果层面，建议用${topic.includes('医疗') ? '单细胞测序' : '细粒度分析'}拆解内部机制，回答"为什么有效"。`,
+                    confidence: Math.min(scores.gap + 12, 88),
+                    type: '机制创新'
+                }
+            ];
+
+            document.getElementById('innovationDirections').innerHTML = directions.map((d, i) => `
+                <div class="p-4 rounded-xl bg-card-bg border border-border-color hover:border-novelty-purple/50 transition">
+                    <div class="flex items-start justify-between mb-2">
+                        <div class="flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-novelty-purple/20 text-novelty-purple text-xs flex items-center justify-center font-bold">${i+1}</span>
+                            <h4 class="font-medium">${d.title}</h4>
+                        </div>
+                        <span class="px-2 py-1 rounded text-xs bg-novelty-purple/10 text-novelty-purple">${d.confidence}% 匹配</span>
+                    </div>
+                    <p class="text-sm text-gray-400 mb-3">${d.desc}</p>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2 py-1 rounded text-xs bg-card-bg text-gray-500">${d.type}</span>
+                        <button class="ml-auto text-xs text-novelty-purple hover:text-purple-400 transition flex items-center gap-1">
+                            深入分析 <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function generateCommunityValidation(topic, scores) {
+            const validations = [
+                {
+                    user: '@prof_wang_cs',
+                    avatar: 'from-novelty-purple to-gap-blue',
+                    text: scores.novelty > 70 ? '理论角度很新颖，但建议补充与Transformer架构的对比实验。' : '方向有趣，但需要更明确的问题定义。',
+                    role: '审稿人视角'
+                },
+                {
+                    user: '@phd_li_2024',
+                    avatar: 'from-feasibility-green to-timeliness-orange',
+                    text: scores.feasibility > 65 ? '我做过类似方向，GPU资源消耗比预期高3倍，建议提前规划。' : '可行性方面建议先做小规模pilot study。',
+                    role: '同领域研究者'
+                },
+                {
+                    user: '@editor_nature_ml',
+                    avatar: 'from-impact-red to-novelty-purple',
+                    text: scores.impact > 70 ? '如果能在2个真实数据集上验证，适合投Nature子刊。' : '影响力潜力需要更明确的应用场景支撑。',
+                    role: '期刊编辑建议'
+                }
+            ];
+
+            document.getElementById('communityValidation').innerHTML = validations.map(v => `
+                <div class="flex gap-3 p-3 rounded-lg bg-card-bg border border-border-color">
+                    <div class="w-8 h-8 rounded-full bg-gradient-to-br ${v.avatar} flex-shrink-0"></div>
+                    <div class="flex-1">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-sm font-medium">${v.user}</span>
+                            <span class="text-xs text-gray-500">${v.role}</span>
+                        </div>
+                        <p class="text-sm text-gray-400">${v.text}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function generateGlobalAdaptation(topic, scores) {
+            const isChinese = /[一-龥]/.test(topic);
+            const adaptations = [
+                {
+                    market: '中文期刊（CSCD/CSSCI）',
+                    tendency: isChinese ? '偏好理论深度' : '需补充本土案例',
+                    color: 'gap-blue',
+                    tip: isChinese ? '你的理论创新性适合中文顶刊，建议强化机制解释。' : '投稿中文期刊需增加中国情境的应用场景。'
+                },
+                {
+                    market: '英文期刊（SCI/SSCI）',
+                    tendency: scores.impact > 70 ? '高影响力潜力' : '需强化通用性',
+                    color: 'impact-red',
+                    tip: scores.impact > 70 ? '适合投领域top期刊，建议突出跨文化适用性。' : '英文期刊更看重方法的通用性，建议补充多数据集验证。'
+                },
+                {
+                    market: '国际会议（NeurIPS/ICML/ACL）',
+                    tendency: scores.timeliness > 75 ? '高时效匹配' : '需加速实验',
+                    color: 'timeliness-orange',
+                    tip: scores.timeliness > 75 ? '该方向正处于热点窗口期，建议6个月内完成投稿。' : '会议审稿周期短，建议优先完成核心实验。'
+                }
+            ];
+
+            document.getElementById('globalAdaptation').innerHTML = adaptations.map(a => `
+                <div class="p-3 rounded-lg bg-card-bg border border-border-color">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm font-medium">${a.market}</span>
+                        <span class="text-xs text-${a.color}">${a.tendency}</span>
+                    </div>
+                    <p class="text-xs text-gray-400">${a.tip}</p>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
